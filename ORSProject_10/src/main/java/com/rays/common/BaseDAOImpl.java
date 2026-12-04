@@ -51,6 +51,8 @@ public abstract class BaseDAOImpl<T extends BaseDTO> implements BaseDAOInt<T> {
 
 		entityManager.merge(dto);
 	}
+	
+	
 
 	public void delete(T dto, UserContext userContext) {
 		entityManager.remove(dto);

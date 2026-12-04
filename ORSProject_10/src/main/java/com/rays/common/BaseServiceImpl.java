@@ -22,6 +22,13 @@ public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> impleme
 	@Override
 	public void update(T dto, UserContext userContext) {
 
+		T oldDto = dao.findByPK(dto.getId(), userContext);
+
+		if (oldDto != null) {
+			dto.setCreatedBy(oldDto.getCreatedBy());
+			dto.setCreatedDatetime(oldDto.getCreatedDatetime());
+		}
+
 		dao.update(dto, userContext);
 
 	}
@@ -34,8 +41,9 @@ public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> impleme
 
 	@Override
 	public T delete(long id, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return null;
+		T dto = dao.findByPK(id, userContext);
+		dao.delete(dto, userContext);
+		return dto;
 	}
 
 	@Override
@@ -51,15 +59,15 @@ public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> impleme
 	}
 
 	@Override
-	public List search(T dto, int pageNo, int pageSize, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return null;
+
+	public List<T> search(T dto, int pageNo, int pageSize, UserContext userContext) {
+
+		return dao.search(dto, pageNo, pageSize, userContext);
 	}
 
 	@Override
-	public List search(T dto, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	public List<T> search(T dto, UserContext userContext) {
 
+		return dao.search(dto, userContext);
+	}
 }
