@@ -61,6 +61,8 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		return res;
 	}
 
+	//http://localhost:8080/User/save = post (Add)
+	//http://localhost:8080/User/save = post (Update)
 	@PostMapping("/save")
 	public ORSResponse save(@RequestBody @Valid F form, BindingResult bindingResult) {
 
@@ -102,7 +104,9 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		}
 		return res;
 	}
-
+	
+	
+    //http://localhost:8080/User/get/1 = get
 	@GetMapping("get/{id}")
 	public ORSResponse get(@PathVariable long id) {
 		ORSResponse res = new ORSResponse(true);
@@ -116,6 +120,8 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		return res;
 	}
 
+	//http://localhost:8080/User/deleteMany/10?pageNo=0
+    //http://localhost:8080/User/deleteMany/1,2?pageNo=0
 	@PostMapping("deleteMany/{ids}")
 	public ORSResponse deleteMany(@PathVariable String[] ids, @RequestParam("pageNo") String pageNo,
 			@RequestBody F form) {
@@ -147,7 +153,9 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		}
 		return res;
 	}
-
+	
+	
+    //http://localhost:8080/User/search/0 = post
 	@RequestMapping(value = "/search/{pageNo}", method = { RequestMethod.GET, RequestMethod.POST })
 	public ORSResponse search(@RequestBody F form, @PathVariable int pageNo) {
 

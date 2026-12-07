@@ -13,9 +13,9 @@ import com.rays.common.BaseDTO;
 @Table(name = "st_user")
 public class UserDTO extends BaseDTO {
 
-	public static final String ACTIVE = "Active";
-	public static final String DEACTIVE = "Deactive";
-	public static final String LOCKED = "Locked";
+//	public static final String ACTIVE = "Active";
+//	public static final String DEACTIVE = "Deactive";
+//	public static final String LOCKED = "Locked";
 
 	@Column(name = "first_name", length = 50)
 	private String firstName;
@@ -176,57 +176,27 @@ public class UserDTO extends BaseDTO {
 	}
 
 	@Override
-	public String getValue() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public String getUniqueKey() {
-		// TODO Auto-generated method stub
-		return null;
+		return "loginId";
 	}
 
 	@Override
 	public String getUniqueValue() {
-		// TODO Auto-generated method stub
-		return null;
+		return loginId;
 	}
 
 	@Override
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+		return "Login Id";
 	}
 
 	@Override
 	public String getTableName() {
-		// TODO Auto-generated method stub
-		return null;
+		return "User";
 	}
 
-//	@Override
-//	public String getUniqueKey() {
-//		return "loginId";
-//	}
-
-//	@Override
-//	public String getUniqueValue() {
-//		return loginId;
-//	}
-//
-//	@Override
-//	public String getLabel() {
-//		return "Login Id";
-//	}
-//
-//	@Override
-//	public String getTableName() {
-//		return "User";
-//	}
-//
-//	@Override
-//	public String getValue() {
-//		return null;
-//	}
+	@Override
+	public String getValue() {
+		return null;
+	}
 }

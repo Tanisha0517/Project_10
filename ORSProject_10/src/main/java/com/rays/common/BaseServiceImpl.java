@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
+
 @Transactional
 public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> implements BaseServiceInt<T> {
 
@@ -35,7 +35,6 @@ public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> impleme
 
 	@Override
 	public long save(T dto, UserContext userContext) {
-		// TODO Auto-generated method stub
 		return 0;
 	}
 
@@ -48,14 +47,14 @@ public class BaseServiceImpl<T extends BaseDTO, D extends BaseDAOInt<T>> impleme
 
 	@Override
 	public T findById(long id, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return null;
+
+	    return dao.findByPK(id, userContext);
 	}
 
 	@Override
 	public T findByUniqueKey(String attribute, String val, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return null;
+
+	    return dao.findByUniqueKey(attribute, val, userContext);
 	}
 
 	@Override

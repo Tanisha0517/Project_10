@@ -54,7 +54,7 @@ public class BaseForm {
 		return null;
 	}
 
-	public BaseDTO initDTO(BaseDTO dto) {
+	public <T extends BaseDTO> T initDTO(T dto) {
 		if (id != null && id > 0) {
 			dto.setId(id);
 		} else {
