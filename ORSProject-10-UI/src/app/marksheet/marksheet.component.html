@@ -1,0 +1,74 @@
+<div align="center">
+
+    <h2>Add Marksheet</h2>
+
+    <h3 style="color: green;">{{form.message}}</h3>
+
+    <form>
+        <table>
+
+            <tr>
+                <th>Roll No</th>
+                <td>
+                    <input type="text" name="rollNo"
+                    [(ngModel)]="form.data.rollNo"
+                    placeholder="Enter roll number">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Student Id</th>
+                <td>
+                    <input type="number" name="studentId"
+                    [(ngModel)]="form.data.studentId"
+                    placeholder="Enter student id">
+                </td>
+            </tr>
+
+            <!-- <tr>
+                <th>Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter student name">
+                </td>
+            </tr> -->
+
+            <tr>
+                <th>Physics</th>
+                <td>
+                    <input type="number" name="physics"
+                    [(ngModel)]="form.data.physics"
+                    placeholder="Enter physics marks">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Chemistry</th>
+                <td>
+                    <input type="number" name="chemistry"
+                    [(ngModel)]="form.data.chemistry"
+                    placeholder="Enter chemistry marks">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Maths</th>
+                <td>
+                    <input type="number" name="maths"
+                    [(ngModel)]="form.data.maths"
+                    placeholder="Enter maths marks">
+                </td>
+            </tr>
+
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</div>

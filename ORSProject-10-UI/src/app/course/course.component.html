@@ -1,0 +1,47 @@
+<div align="center">
+
+    <h2>Add Course</h2>
+
+    <h3 style="color: green;">{{form.message}}</h3>
+
+    <form>
+        <table>
+
+            <tr>
+                <th>Course Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter course name">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Duration</th>
+                <td>
+                    <input type="text" name="duration"
+                    [(ngModel)]="form.data.duration"
+                    placeholder="Enter duration">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Description</th>
+                <td>
+                    <input type="text" name="description"
+                    [(ngModel)]="form.data.description"
+                    placeholder="Enter description">
+                </td>
+            </tr>
+
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</div>

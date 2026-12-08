@@ -1,0 +1,65 @@
+<div align="center">
+
+    <h2>Add College</h2>
+
+    <h3 style="color: green;">{{form.message}}</h3>
+
+    <form>
+        <table>
+
+            <tr>
+                <th>College Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter college name">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Address</th>
+                <td>
+                    <input type="text" name="address"
+                    [(ngModel)]="form.data.address"
+                    placeholder="Enter address">
+                </td>
+            </tr>
+
+            <tr>
+                <th>State</th>
+                <td>
+                    <input type="text" name="state"
+                    [(ngModel)]="form.data.state"
+                    placeholder="Enter state">
+                </td>
+            </tr>
+
+            <tr>
+                <th>City</th>
+                <td>
+                    <input type="text" name="city"
+                    [(ngModel)]="form.data.city"
+                    placeholder="Enter city">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Phone No</th>
+                <td>
+                    <input type="text" name="phoneNo"
+                    [(ngModel)]="form.data.phoneNo"
+                    placeholder="Enter phone number">
+                </td>
+            </tr>
+
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</div>

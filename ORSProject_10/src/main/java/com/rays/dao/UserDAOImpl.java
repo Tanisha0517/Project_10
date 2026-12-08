@@ -1,4 +1,3 @@
-
 package com.rays.dao;
 
 import java.util.ArrayList;
@@ -8,17 +7,48 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.RoleDTO;
 import com.rays.dto.UserDTO;
 
 @Repository
 public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 
+    @Autowired
+    private RoleDAOInt roleDao;
+
     @Override
     public Class<UserDTO> getDTOClass() {
         return UserDTO.class;
+    }
+
+    @Override
+    protected void populate(UserDTO dto, UserContext userContext) {
+
+        if (!isZeroNumber(dto.getRoleId())) {
+
+            RoleDTO rdto = roleDao.findByPK(dto.getRoleId(), userContext);
+
+            if (rdto != null) {
+                dto.setRoleName(rdto.getName());
+            }
+        }
+    }
+
+    @Override
+    public UserDTO findByPK(long pk, UserContext userContext) {
+
+        UserDTO dto = entityManager.find(UserDTO.class, pk);
+
+        if (dto != null) {
+            populate(dto, userContext);
+        }
+
+        return dto;
     }
 
     @Override

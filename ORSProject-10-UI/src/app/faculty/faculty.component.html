@@ -1,0 +1,136 @@
+<div align="center">
+
+    <h2>Add Faculty</h2>
+
+    <h3 style="color: green;">{{form.message}}</h3>
+
+    <form>
+        <table>
+
+            <tr>
+                <th>First Name</th>
+                <td>
+                    <input type="text" name="firstName"
+                    [(ngModel)]="form.data.firstName"
+                    placeholder="Enter first name">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Last Name</th>
+                <td>
+                    <input type="text" name="lastName"
+                    [(ngModel)]="form.data.lastName"
+                    placeholder="Enter last name">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Date of Birth</th>
+                <td>
+                    <input type="date" name="dob"
+                    [(ngModel)]="form.data.dob">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Gender</th>
+                <td>
+                    <select name="gender" [(ngModel)]="form.data.gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Phone No</th>
+                <td>
+                    <input type="text" name="phoneNo"
+                    [(ngModel)]="form.data.phoneNo"
+                    placeholder="Enter phone number">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>
+                    <input type="email" name="email"
+                    [(ngModel)]="form.data.email"
+                    placeholder="Enter email">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Qualification</th>
+                <td>
+                    <input type="text" name="qualification"
+                    [(ngModel)]="form.data.qualification"
+                    placeholder="Enter qualification">
+                </td>
+            </tr>
+
+            <tr>
+                <th>College Id</th>
+                <td>
+                    <input type="number" name="collegeId"
+                    [(ngModel)]="form.data.collegeId"
+                    placeholder="Enter college id">
+                </td>
+            </tr>
+
+            <!-- <tr>
+                <th>College Name</th>
+                <td>
+                    <input type="text" name="collegeName"
+                    [(ngModel)]="form.data.collegeName">
+                </td>
+            </tr> -->
+
+            <tr>
+                <th>Course Id</th>
+                <td>
+                    <input type="number" name="courseId"
+                    [(ngModel)]="form.data.courseId"
+                    placeholder="Enter course id">
+                </td>
+            </tr>
+
+            <!-- <tr>
+                <th>Course Name</th>
+                <td>
+                    <input type="text" name="courseName"
+                    [(ngModel)]="form.data.courseName">
+                </td>
+            </tr> -->
+
+            <tr>
+                <th>Subject Id</th>
+                <td>
+                    <input type="number" name="subjectId"
+                    [(ngModel)]="form.data.subjectId"
+                    placeholder="Enter subject id">
+                </td>
+            </tr>
+
+            <!-- <tr>
+                <th>Subject Name</th>
+                <td>
+                    <input type="text" name="subjectName"
+                    [(ngModel)]="form.data.subjectName">
+                </td>
+            </tr> -->
+
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</div>

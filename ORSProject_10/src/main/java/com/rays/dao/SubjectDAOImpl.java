@@ -7,14 +7,47 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.CourseDTO;
 import com.rays.dto.SubjectDTO;
 
 @Repository
 public class SubjectDAOImpl extends BaseDAOImpl<SubjectDTO> implements SubjectDAOInt {
 
+	@Autowired
+    private CourseDAOInt courseDao;
+
+
+    @Override
+    protected void populate(SubjectDTO dto, UserContext userContext) {
+
+        if (!isZeroNumber(dto.getCourseId())) {
+
+            CourseDTO rdto = courseDao.findByPK(dto.getCourseId(), userContext);
+
+            if (rdto != null) {
+                dto.setCourseName(rdto.getName());
+            }
+        }
+    }
+
+    @Override
+    public SubjectDTO findByPK(long pk, UserContext userContext) {
+
+    	SubjectDTO dto = entityManager.find(SubjectDTO.class, pk);
+
+        if (dto != null) {
+            populate(dto, userContext);
+        }
+
+        return dto;
+    }
+
+	
     @Override
     public Class<SubjectDTO> getDTOClass() {
         return SubjectDTO.class;

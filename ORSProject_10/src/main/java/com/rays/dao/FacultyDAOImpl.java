@@ -7,14 +7,69 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.CollegeDTO;
+import com.rays.dto.CourseDTO;
 import com.rays.dto.FacultyDTO;
+import com.rays.dto.SubjectDTO;
 
 @Repository
 public class FacultyDAOImpl extends BaseDAOImpl<FacultyDTO> implements FacultyDAOInt {
 
+	 @Autowired
+	    private CollegeDAOInt collegeDao;
+
+	    @Autowired
+	    private CourseDAOInt courseDao;
+
+	    @Autowired
+	    private SubjectDAOInt subjectDao;
+
+	    @Override
+	    protected void populate(FacultyDTO dto, UserContext userContext) {
+
+	        if (!isZeroNumber(dto.getCollegeId())) {
+	            CollegeDTO cdto = collegeDao.findByPK(dto.getCollegeId(), userContext);
+
+	            if (cdto != null) {
+	                dto.setCollegeName(cdto.getName());
+	            }
+	        }
+
+	        if (!isZeroNumber(dto.getCourseId())) {
+	            CourseDTO cdto = courseDao.findByPK(dto.getCourseId(), userContext);
+
+	            if (cdto != null) {
+	                dto.setCourseName(cdto.getName());
+	            }
+	        }
+
+	        if (!isZeroNumber(dto.getSubjectId())) {
+	            SubjectDTO sdto = subjectDao.findByPK(dto.getSubjectId(), userContext);
+
+	            if (sdto != null) {
+	                dto.setSubjectName(sdto.getName());
+	            }
+	        }
+	    }
+
+	    @Override
+	    public FacultyDTO findByPK(long pk, UserContext userContext) {
+
+	        FacultyDTO dto = entityManager.find(FacultyDTO.class, pk);
+
+	        if (dto != null) {
+	            populate(dto, userContext);
+	        }
+
+	        return dto;
+	    }
+
+	
 	@Override
 	public Class<FacultyDTO> getDTOClass() {
 		return FacultyDTO.class;
