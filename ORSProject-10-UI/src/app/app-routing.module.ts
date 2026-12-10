@@ -1,6 +1,7 @@
+
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { WelcomeComponent } from './welcome/welcome.component';
+
 import { RoleComponent } from './role/role.component';
 import { UserComponent } from './user/user.component';
 import { CollegeComponent } from './college/college.component';
@@ -10,28 +11,36 @@ import { CourseComponent } from './course/course.component';
 import { SubjectComponent } from './subject/subject.component';
 import { TimetableComponent } from './timetable/timetable.component';
 import { FacultyComponent } from './faculty/faculty.component';
+import { UserListComponent } from './user/userlist.component';
+import { RolelistComponent } from './role/rolelist.component';
+import { CollegelistComponent } from './college/collegelist.component';
+import { CourselistComponent } from './course/courselist.component';
+import { FacultylistComponent } from './faculty/facultylist.component';
+import { SubjectlistComponent } from './subject/subjectlist.component';
+import { StudentlistComponent } from './student/studentlist.component';
+import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
+import { TimetablelistComponent } from './timetable/timetablelist.component';
 
 const routes: Routes = [
-  { path: 'welcome', 
-    component: WelcomeComponent },
-  { path: 'role', 
-    component: RoleComponent },
-  { path: 'user', 
-    component: UserComponent },
-  { path: 'college', 
-    component: CollegeComponent },
-  { path: 'student', 
-    component: StudentComponent },
-  { path: 'marksheet', 
-    component: MarksheetComponent },
-  { path: 'course', 
-    component: CourseComponent },
-  { path: 'subject', 
-    component: SubjectComponent },
-  { path: 'timetable', 
-    component: TimetableComponent },
-  { path: 'faculty', 
-    component: FacultyComponent },
+ 
+  { path: 'role', component: RoleComponent },
+  { path: 'user', component: UserComponent },
+  { path: 'college', component: CollegeComponent },
+  { path: 'student', component: StudentComponent },
+  { path: 'marksheet', component: MarksheetComponent },
+  { path: 'course', component: CourseComponent },
+  { path: 'subject', component: SubjectComponent },
+  { path: 'timetable', component: TimetableComponent },
+  { path: 'faculty', component: FacultyComponent },
+  { path: 'userlist', component: UserListComponent },
+  { path: 'rolelist', component: RolelistComponent },
+  { path: 'collegelist', component: CollegelistComponent },
+  { path: 'courselist', component: CourselistComponent },
+  { path: 'facultylist', component: FacultylistComponent },
+  { path: 'subjectlist', component: SubjectlistComponent },
+  { path: 'marksheetlist', component: MarksheetlistComponent },
+  { path: 'studentlist', component: StudentlistComponent },
+  { path: 'timetablelist', component: TimetablelistComponent },
 ];
 
 @NgModule({

@@ -15,6 +15,15 @@ import { TimetableComponent } from './timetable/timetable.component';
 import { UserComponent } from './user/user.component';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+import { UserListComponent } from './user/userlist.component';
+import { RolelistComponent } from './role/rolelist.component';
+import { CollegelistComponent } from './college/collegelist.component';
+import { CourselistComponent } from './course/courselist.component';
+import { FacultylistComponent } from './faculty/facultylist.component';
+import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
+import { StudentlistComponent } from './student/studentlist.component';
+import { SubjectlistComponent } from './subject/subjectlist.component';
+import { TimetablelistComponent } from './timetable/timetablelist.component';
 
 
 @NgModule({
@@ -29,7 +38,16 @@ import { HttpClientModule } from '@angular/common/http';
     MarksheetComponent,
     SubjectComponent,
     TimetableComponent,
-    UserComponent
+    UserComponent,
+    UserListComponent,
+    RolelistComponent,
+    CollegelistComponent,
+    CourselistComponent,
+    FacultylistComponent,
+    MarksheetlistComponent,
+    StudentlistComponent,
+    SubjectlistComponent,
+    TimetablelistComponent
   ],
   imports: [
     BrowserModule,
