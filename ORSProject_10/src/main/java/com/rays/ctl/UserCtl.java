@@ -1,6 +1,5 @@
 package com.rays.ctl;
 
-
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +16,6 @@ import com.rays.form.UserForm;
 import com.rays.service.RoleServiceInt;
 import com.rays.service.UserServiceInt;
 
-
 @RestController
 @RequestMapping(value = "/User")
 public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
@@ -33,6 +31,6 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		List<DropdownList> list = roleService.search(dto, userContext);
 		res.addResult("roleList", list);
 		return res;
-	
-}
+
+	}
 }

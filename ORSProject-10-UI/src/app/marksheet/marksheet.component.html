@@ -1,74 +1,57 @@
 <div align="center">
+    <h1 *ngIf="!form.data.id" align="center" style="margin-bottom: 5px; color: navy">Add Marksheet</h1>
+    <h1 *ngIf="form.data.id>0" align="center" style="margin-bottom: 5px; color: navy">Update Marksheet</h1>
 
-    <h2>Add Marksheet</h2>
+    <div style="height: 20px; margin-bottom: 10px; text-align: center;">
+        <h3 style="margin: 0; color: green;" *ngIf="!form.error && form.message">{{ form.message }}</h3>
+        <h3 style="margin: 0; color: red;" *ngIf="form.error && form.message">{{ form.message }}</h3>
+    </div>
 
-    <h3 style="color: green;">{{form.message}}</h3>
+    <table>
+        <tr>
+            <th align="left">Roll No<span style="color: red">*</span></th>
+            <td><input type="text" name="rollNo" [(ngModel)]="form.data.rollNo" maxlength="5" placeholder="Enter Roll No"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.rollNo}}</td>
+        </tr>
 
-    <form>
-        <table>
+        <tr>
+            <th align="left">Name<span style="color: red">*</span></th>
+            <td>
+                <select name="studentId" [(ngModel)]="form.data.studentId" style="width: 170px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.studentList" [value]="obj.key">{{obj.value}}</option>
+                </select>
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.studentId}}</td>
+        </tr>
 
-            <tr>
-                <th>Roll No</th>
-                <td>
-                    <input type="text" name="rollNo"
-                    [(ngModel)]="form.data.rollNo"
-                    placeholder="Enter roll number">
-                </td>
-            </tr>
+        <tr>
+            <th align="left">Physics<span style="color: red">*</span></th>
+            <td><input type="text" name="physics" [(ngModel)]="form.data.physics" maxlength="3" placeholder="Enter Physics Marks"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.physics}}</td>
+        </tr>
 
-            <tr>
-                <th>Student Id</th>
-                <td>
-                    <input type="number" name="studentId"
-                    [(ngModel)]="form.data.studentId"
-                    placeholder="Enter student id">
-                </td>
-            </tr>
+        <tr>
+            <th align="left">Chemistry<span style="color: red">*</span></th>
+            <td><input type="text" name="chemistry" [(ngModel)]="form.data.chemistry" maxlength="3" placeholder="Enter Chemistry Marks"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.chemistry}}</td>
+        </tr>
 
-            <!-- <tr>
-                <th>Name</th>
-                <td>
-                    <input type="text" name="name"
-                    [(ngModel)]="form.data.name"
-                    placeholder="Enter student name">
-                </td>
-            </tr> -->
+        <tr>
+            <th align="left">Maths<span style="color: red">*</span></th>
+            <td><input type="text" name="maths" [(ngModel)]="form.data.maths" maxlength="3" placeholder="Enter Maths Marks"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.maths}}</td>
+        </tr>
 
-            <tr>
-                <th>Physics</th>
-                <td>
-                    <input type="number" name="physics"
-                    [(ngModel)]="form.data.physics"
-                    placeholder="Enter physics marks">
-                </td>
-            </tr>
+        <tr></tr>
 
-            <tr>
-                <th>Chemistry</th>
-                <td>
-                    <input type="number" name="chemistry"
-                    [(ngModel)]="form.data.chemistry"
-                    placeholder="Enter chemistry marks">
-                </td>
-            </tr>
-
-            <tr>
-                <th>Maths</th>
-                <td>
-                    <input type="number" name="maths"
-                    [(ngModel)]="form.data.maths"
-                    placeholder="Enter maths marks">
-                </td>
-            </tr>
-
-            <tr>
-                <th></th>
-                <td>
-                    <input type="submit" (click)="save()">
-                </td>
-            </tr>
-
-        </table>
-    </form>
-
+        <tr>
+            <th></th>
+            <td align="left" colspan="2">
+                <button (click)="submit()">save</button> &nbsp;
+                <button (click)="forward('marksheetlist')">list</button>
+            </td>
+        </tr>
+    </table>
 </div>
+

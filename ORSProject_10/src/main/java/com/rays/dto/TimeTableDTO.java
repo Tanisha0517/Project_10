@@ -107,8 +107,7 @@ public class TimeTableDTO extends BaseDTO {
 
 	@Override
 	public String getUniqueValue() {
-		return courseName;
-	}
+		return courseName;	}
 
 	@Override
 	public String getLabel() {
