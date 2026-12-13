@@ -1,3 +1,5 @@
+<app-navbar></app-navbar>
+
 <div align="center">
     <h1 align="center" style="margin-bottom: 5px; color: navy;">User List</h1>
 
@@ -57,7 +59,7 @@
                 <td>{{m.roleName}}</td>
                 <td>{{m.phone}}</td>
                 <td>{{m.status}}</td>
-                <td><a (click)="forward( '/user')" style="cursor: pointer;">Edit</a></td>
+                <td><a (click)="forward('/user/' +  m.id)" style="cursor: pointer;">Edit</a></td>
             </tr>
         </table>
 
@@ -78,3 +80,4 @@
     <div *ngIf="form.list.length == 0"><button (click)="reset()">Back</button></div>
 </div>
 
+<app-footer></app-footer>

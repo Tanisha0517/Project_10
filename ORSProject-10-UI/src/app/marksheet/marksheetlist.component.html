@@ -41,7 +41,7 @@
                 <td>{{m.physics}}</td>
                 <td>{{m.chemistry}}</td>
                 <td>{{m.maths}}</td>
-                <td><a (click)="forward( '/marksheet')" style="cursor: pointer;">Edit</a></td>
+                <td><a (click)="forward( '/marksheet/' +  m.id)" style="cursor: pointer;">Edit</a></td>
             </tr>
         </table>
 

@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Injectable({
@@ -7,30 +7,34 @@ import { Router } from '@angular/router';
 })
 export class HttpserviceService {
 
-  constructor(private httpClient: HttpClient, private router: Router) { }
+  constructor(private httpClient: HttpClient, private router: Router) {
 
-  post(endpoint: any, formData: any, callBack: any) {
-    this.httpClient.post(endpoint, formData, { withCredentials: true }).subscribe((response: any) => {
-      callBack(response);
+  }
+
+  post(endpoint: any, bean: any, callback: any) {
+    return this.httpClient.post(endpoint, bean, { withCredentials: true }).subscribe((data) => {
+      callback(data);
     }, (error) => {
-      console.log('status fail =======>');
-      console.log('post fail', error.status);
-      if (error.status == 401) {
-        this.router.navigateByUrl('login?errorMessage=your session has been expired');
-      }
+      this.handleError(error);
     });
   }
 
-  get(endpoint: any, callBack: any) {
-    this.httpClient.get(endpoint, { withCredentials: true }).subscribe((response: any) => {
-      callBack(response);
+  get(endpoint: any, callback: any) {
+    return this.httpClient.get(endpoint, { withCredentials: true }).subscribe((data) => {
+      callback(data);
     }, (error) => {
-      console.log('status fail =======>');
-      console.log('get fail', error.status);
-      if (error.status == 401) {
-        this.router.navigateByUrl('login?errorMessage=your session has been expired');
-      }
+      this.handleError(error);
     });
+  }
+
+  private handleError(error: any): void {
+    console.error('Request failed', error);
+    if (error.status === 401) {
+      localStorage.clear();
+      this.router.navigate(['/login'], {
+        queryParams: { errorMessage: error.error.error }
+      });
+    }
   }
 
 }

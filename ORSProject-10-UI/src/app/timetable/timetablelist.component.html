@@ -43,7 +43,7 @@
                 <td>{{m.examTime}}</td>
                 <td>{{m.semester}}</td>
                 <td>{{m.description}}</td>
-                <td><a (click)="forward( '/timetable')" style="cursor: pointer;">Edit</a></td>
+                <td><a (click)="forward( '/timetable/' +  m.id)" style="cursor: pointer;">Edit</a></td>
             </tr>
         </table>
 

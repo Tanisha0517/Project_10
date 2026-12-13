@@ -24,6 +24,8 @@ import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
 import { StudentlistComponent } from './student/studentlist.component';
 import { SubjectlistComponent } from './subject/subjectlist.component';
 import { TimetablelistComponent } from './timetable/timetablelist.component';
+import { NavbarComponent } from './navbar/navbar.component';
+import { FooterComponent } from './footer/footer.component';
 
 
 @NgModule({
@@ -47,7 +49,9 @@ import { TimetablelistComponent } from './timetable/timetablelist.component';
     MarksheetlistComponent,
     StudentlistComponent,
     SubjectlistComponent,
-    TimetablelistComponent
+    TimetablelistComponent,
+    NavbarComponent,
+    FooterComponent
   ],
   imports: [
     BrowserModule,

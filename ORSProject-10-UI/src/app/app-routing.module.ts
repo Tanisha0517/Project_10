@@ -20,27 +20,127 @@ import { SubjectlistComponent } from './subject/subjectlist.component';
 import { StudentlistComponent } from './student/studentlist.component';
 import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
 import { TimetablelistComponent } from './timetable/timetablelist.component';
+import { NavbarComponent } from './navbar/navbar.component';
+import { FooterComponent } from './footer/footer.component';
 
 const routes: Routes = [
  
-  { path: 'role', component: RoleComponent },
-  { path: 'user', component: UserComponent },
-  { path: 'college', component: CollegeComponent },
-  { path: 'student', component: StudentComponent },
-  { path: 'marksheet', component: MarksheetComponent },
-  { path: 'course', component: CourseComponent },
-  { path: 'subject', component: SubjectComponent },
-  { path: 'timetable', component: TimetableComponent },
-  { path: 'faculty', component: FacultyComponent },
-  { path: 'userlist', component: UserListComponent },
-  { path: 'rolelist', component: RolelistComponent },
-  { path: 'collegelist', component: CollegelistComponent },
-  { path: 'courselist', component: CourselistComponent },
-  { path: 'facultylist', component: FacultylistComponent },
-  { path: 'subjectlist', component: SubjectlistComponent },
-  { path: 'marksheetlist', component: MarksheetlistComponent },
-  { path: 'studentlist', component: StudentlistComponent },
-  { path: 'timetablelist', component: TimetablelistComponent },
+  { 
+    path: 'role', 
+    component: RoleComponent 
+  },
+  { 
+    path: 'role/:id', 
+    component: RoleComponent 
+  },
+  { 
+    path: 'user', 
+    component: UserComponent 
+  },
+  { 
+    path: 'user/:id', 
+    component: UserComponent 
+  },
+  { 
+    path: 'college', 
+    component: CollegeComponent 
+  },
+  { 
+    path: 'college/:id', 
+    component: CollegeComponent 
+  },
+  { 
+    path: 'student', 
+    component: StudentComponent 
+  },
+  { 
+    path: 'student/:id', 
+    component: StudentComponent 
+  },
+  { 
+    path: 'marksheet', 
+    component: MarksheetComponent 
+  },
+  { 
+    path: 'marksheet/:id', 
+    component: MarksheetComponent 
+  },
+  { 
+    path: 'course', 
+    component: CourseComponent 
+  },
+  { 
+    path: 'course/:id', 
+    component: CourseComponent 
+  },
+  { 
+    path: 'subject', 
+    component: SubjectComponent 
+  },
+  { 
+    path: 'subject/:id', 
+    component: SubjectComponent 
+  },
+  { 
+    path: 'timetable', 
+    component: TimetableComponent 
+  },
+  { 
+    path: 'timetable/:id', 
+    component: TimetableComponent 
+  },
+  { 
+    path: 'faculty', 
+    component: FacultyComponent 
+  },
+  { 
+    path: 'faculty/:id', 
+    component: FacultyComponent 
+  },
+  { 
+    path: 'userlist',
+     component: UserListComponent 
+    },
+  { 
+    path: 'rolelist', 
+    component: RolelistComponent 
+  },
+  { 
+    path: 'collegelist', 
+    component: CollegelistComponent 
+  },
+  { 
+    path: 'courselist', 
+    component: CourselistComponent 
+  },
+  { 
+    path: 'facultylist', 
+    component: FacultylistComponent 
+  },
+  { 
+    path: 'subjectlist', 
+    component: SubjectlistComponent 
+  },
+  { 
+    path: 'marksheetlist', 
+    component: MarksheetlistComponent 
+  },
+  { 
+    path: 'studentlist', 
+    component: StudentlistComponent 
+  },
+  { 
+    path: 'timetablelist', 
+    component: TimetablelistComponent 
+  },
+  { 
+    path: 'navbar', 
+    component: NavbarComponent 
+  },
+  { 
+    path: 'footer', 
+    component: FooterComponent 
+  }
 ];
 
 @NgModule({
