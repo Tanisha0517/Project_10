@@ -99,19 +99,20 @@ public class TimeTableDTO extends BaseDTO {
 	public void setDescription(String description) {
 		this.description = description;
 	}
+	
 
 	@Override
 	public String getUniqueKey() {
-		return "courseName";
+		return "courseId";
 	}
 
 	@Override
 	public String getUniqueValue() {
-		return courseName;	}
+		return courseId+"";	}
 
 	@Override
 	public String getLabel() {
-		return null;
+		return "courseName";
 	}
 
 	@Override

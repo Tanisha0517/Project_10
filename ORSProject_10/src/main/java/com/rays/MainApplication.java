@@ -11,7 +11,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class MainApplication {
 
 	public static void main(String[] args) {
+		//SpringApplication = Class that helps start Spring Boot application using run().
 		SpringApplication.run(MainApplication.class, args);
+		
 		System.out.println("Application started successfully...");
 	}
 

@@ -22,6 +22,10 @@ import { MarksheetlistComponent } from './marksheet/marksheetlist.component';
 import { TimetablelistComponent } from './timetable/timetablelist.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
+import { LoginComponent } from './login/login.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { SignupComponent } from './login/signup.component';
+
 
 const routes: Routes = [
  
@@ -140,7 +144,21 @@ const routes: Routes = [
   { 
     path: 'footer', 
     component: FooterComponent 
-  }
+  },
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'dashboard',
+    component: DashboardComponent
+  },
+  {
+    path: 'signup',
+    component: SignupComponent
+  },
+  
+  
 ];
 
 @NgModule({
