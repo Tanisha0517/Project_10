@@ -1,7 +1,7 @@
 <table>
     <tr>
         <td width="90%">
-            <a [routerLink]="['/welcome']"><b>Welcome</b></a> |
+            <a [routerLink]="['/dashboard']"><b>Dashboard</b></a> |
             <a *ngIf="!isLogin()" [routerLink]="['/login']"><b>{{ 'Links.Login' | translate }}</b></a>
             <a *ngIf="isLogin()" (click)="logout()"><font color="blue"><b>{{ 'Links.Logout' | translate }}</b></font></a> |
             <select #locale (change)="changeLocale(locale.value)">

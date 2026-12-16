@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -84,6 +85,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     FormsModule
   ],
   providers: [
+    {
+      provide: HTTP_INTERCEPTORS, useClass: AuthServiceService, multi: true
+
+    },
+    
     HttpserviceService,
     EndpointServiceService,
     ServiceLocatorService,
