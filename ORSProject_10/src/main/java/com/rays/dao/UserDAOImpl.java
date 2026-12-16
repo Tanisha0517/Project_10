@@ -18,88 +18,81 @@ import com.rays.dto.UserDTO;
 @Repository
 public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 
-    @Autowired
-    private RoleDAOInt roleDao;
+	@Autowired
+	private RoleDAOInt roleDao;
 
-    @Override
-    public Class<UserDTO> getDTOClass() {
-        return UserDTO.class;
-    }
+	@Override
+	public Class<UserDTO> getDTOClass() {
+		return UserDTO.class;
+	}
 
-    @Override
-    protected void populate(UserDTO dto, UserContext userContext) {
+	@Override
+	protected void populate(UserDTO dto, UserContext userContext) {
+		if (dto.getRoleId() != null && dto.getRoleId() > 0) {
+			RoleDTO roleDto = roleDao.findByPK(dto.getRoleId(), userContext);
+			dto.setRoleName(roleDto.getName());
+		}
+		if (dto.getId() != null && dto.getId() > 0) {
+			UserDTO userData = findByPK(dto.getId(), userContext);
+			dto.setLastLogin(userData.getLastLogin());
+		}
+		if(dto.getId() !=null && dto.getId() > 0) {
+			UserDTO userData = findByPK(dto.getId(), userContext);
+			dto.setImageId(userData.getImageId());
+		}
+	}
 
-        if (!isZeroNumber(dto.getRoleId())) {
 
-            RoleDTO rdto = roleDao.findByPK(dto.getRoleId(), userContext);
 
-            if (rdto != null) {
-                dto.setRoleName(rdto.getName());
-            }
-        }
-    }
+	@Override
+	protected List<Predicate> getWhereClause(UserDTO dto, CriteriaBuilder builder, Root<UserDTO> qRoot) {
 
-    @Override
-    public UserDTO findByPK(long pk, UserContext userContext) {
+		List<Predicate> whereCondition = new ArrayList<Predicate>();
 
-        UserDTO dto = entityManager.find(UserDTO.class, pk);
+		if (!isZeroNumber(dto.getId())) {
+			whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
+		}
 
-        if (dto != null) {
-            populate(dto, userContext);
-        }
+		if (!isEmptyString(dto.getFirstName())) {
+			whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
+		}
 
-        return dto;
-    }
+		if (!isEmptyString(dto.getLastName())) {
+			whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
+		}
 
-    @Override
-    protected List<Predicate> getWhereClause(UserDTO dto, CriteriaBuilder builder, Root<UserDTO> qRoot) {
+		if (!isEmptyString(dto.getLoginId())) {
+			whereCondition.add(builder.like(qRoot.get("loginId"), dto.getLoginId() + "%"));
+		}
 
-        List<Predicate> whereCondition = new ArrayList<Predicate>();
+		if (!isZeroNumber(dto.getRoleId())) {
+			whereCondition.add(builder.equal(qRoot.get("roleId"), dto.getRoleId()));
+		}
 
-        if (!isZeroNumber(dto.getId())) {
-            whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
-        }
+		if (!isEmptyString(dto.getRoleName())) {
+			whereCondition.add(builder.like(qRoot.get("roleName"), dto.getRoleName() + "%"));
+		}
 
-        if (!isEmptyString(dto.getFirstName())) {
-            whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
-        }
+		if (dto.getDob() != null) {
+			whereCondition.add(builder.equal(qRoot.get("dob"), dto.getDob()));
+		}
 
-        if (!isEmptyString(dto.getLastName())) {
-            whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
-        }
+		if (!isEmptyString(dto.getGender())) {
+			whereCondition.add(builder.equal(qRoot.get("gender"), dto.getGender()));
+		}
 
-        if (!isEmptyString(dto.getLoginId())) {
-            whereCondition.add(builder.like(qRoot.get("loginId"), dto.getLoginId() + "%"));
-        }
+		if (!isEmptyString(dto.getPhone())) {
+			whereCondition.add(builder.like(qRoot.get("phone"), dto.getPhone() + "%"));
+		}
 
-        if (!isZeroNumber(dto.getRoleId())) {
-            whereCondition.add(builder.equal(qRoot.get("roleId"), dto.getRoleId()));
-        }
+		if (!isEmptyString(dto.getAlternateMobile())) {
+			whereCondition.add(builder.like(qRoot.get("alternateMobile"), dto.getAlternateMobile() + "%"));
+		}
 
-        if (!isEmptyString(dto.getRoleName())) {
-            whereCondition.add(builder.like(qRoot.get("roleName"), dto.getRoleName() + "%"));
-        }
+		if (!isEmptyString(dto.getStatus())) {
+			whereCondition.add(builder.equal(qRoot.get("status"), dto.getStatus()));
+		}
 
-        if (dto.getDob() != null) {
-            whereCondition.add(builder.equal(qRoot.get("dob"), dto.getDob()));
-        }
-
-        if (!isEmptyString(dto.getGender())) {
-            whereCondition.add(builder.equal(qRoot.get("gender"), dto.getGender()));
-        }
-
-        if (!isEmptyString(dto.getPhone())) {
-            whereCondition.add(builder.like(qRoot.get("phone"), dto.getPhone() + "%"));
-        }
-
-        if (!isEmptyString(dto.getAlternateMobile())) {
-            whereCondition.add(builder.like(qRoot.get("alternateMobile"), dto.getAlternateMobile() + "%"));
-        }
-
-        if (!isEmptyString(dto.getStatus())) {
-            whereCondition.add(builder.equal(qRoot.get("status"), dto.getStatus()));
-        }
-
-        return whereCondition;
-    }
+		return whereCondition;
+	}
 }

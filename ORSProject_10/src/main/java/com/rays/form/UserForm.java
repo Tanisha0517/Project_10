@@ -46,6 +46,8 @@ public class UserForm extends BaseForm {
 
 	@NotEmpty(message = "Status is required")
 	private String status;
+	
+	private Long imageId;
 
 	public String getFirstName() {
 		return firstName;
@@ -134,6 +136,14 @@ public class UserForm extends BaseForm {
 	public void setStatus(String status) {
 		this.status = status;
 	}
+	
+	public Long getImageId() {
+	    return imageId;
+	}
+
+	public void setImageId(Long imageId) {
+	    this.imageId = imageId;
+	}
 
 	@Override
 	public BaseDTO getDto() {
@@ -151,6 +161,7 @@ public class UserForm extends BaseForm {
 		dto.setPhone(phone);
 		dto.setAlternateMobile(alternateMobile);
 		dto.setStatus(status);
+		dto.setImageId(imageId);
 
 		return dto;
 	}

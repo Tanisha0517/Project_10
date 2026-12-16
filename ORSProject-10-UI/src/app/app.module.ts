@@ -37,6 +37,9 @@ import { AuthServiceService } from './auth-service.service';
 import { ServiceLocatorService } from './service-locator.service';
 import { EndpointServiceService } from './endpoint-service.service';
 import { HttpserviceService } from './httpservice.service';
+import { ForgotpasswordComponent } from './login/forgotpassword.component';
+import { ChangepasswordComponent } from './user/changepassword.component';
+import { MyprofileComponent } from './user/myprofile.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -69,7 +72,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     FooterComponent,
     LoginComponent,
     SignupComponent,
-    DashboardComponent
+    DashboardComponent,
+    ForgotpasswordComponent,
+    ChangepasswordComponent,
+    MyprofileComponent,
   ],
    imports: [
     BrowserModule,
