@@ -1,0 +1,7 @@
+
+package com.rays.email;
+
+public interface EmailServiceInt {
+
+    public void send(EmailMessage email);
+}

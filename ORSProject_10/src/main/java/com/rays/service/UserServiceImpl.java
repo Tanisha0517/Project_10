@@ -16,9 +16,6 @@ import com.rays.dto.UserDTO;
 @Transactional
 public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implements UserServiceInt {
 
-	@Autowired
-	private EmailService emailService;
-
 	@Transactional(readOnly = true)
 	public UserDTO findByLoginId(String login, UserContext userContext) {
 		return baseDao.findByUniqueKey("loginId", login, userContext);
@@ -31,21 +28,8 @@ public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implem
 
 		dto.setId(id);
 
-		emailService.sendEmail(dto.getLoginId(), "Signup Successful",
-				"Hello " + dto.getFirstName() + ", your account has been created successfully. Welcome!");
-
 		return dto;
 	}
-
-//	@Override
-//	public UserDTO register(UserDTO dto, UserContext userContext) {
-//
-//		Long id = add(dto, userContext);
-//
-//		dto.setId(id);
-//
-//		return dto;
-//	}
 
 	@Override
 	public UserDTO authenticate(String loginId, String password) {
@@ -67,28 +51,13 @@ public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implem
 		return null;
 	}
 
-//	@Override
-//	public UserDTO forgotPassword(String loginId) {
-//
-//		UserDTO dto = findByLoginId(loginId, null);
-//		if (dto == null) {
-//			return null;
-//		}
-//		return dto;
-//	}
-
 	@Override
 	public UserDTO forgotPassword(String loginId) {
 
 		UserDTO dto = findByLoginId(loginId, null);
-
 		if (dto == null) {
 			return null;
 		}
-
-		emailService.sendEmail(loginId, "Forgot Password",
-				"Hello " + dto.getFirstName() + ", please reset your password.");
-
 		return dto;
 	}
 
@@ -98,31 +67,11 @@ public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implem
 		UserDTO dto = findByLoginId(loginId, null);
 
 		if (dto != null && oldPassword.equals(dto.getPassword())) {
-
 			dto.setPassword(newPassword);
 			update(dto, userContext);
-
-			emailService.sendEmail(loginId, "Password Changed Successfully",
-					"Hello " + dto.getFirstName() + ", your password has been changed successfully.");
-
 			return dto;
-
 		} else {
 			return null;
 		}
 	}
-
-//	@Override
-//	public UserDTO changePassword(String loginId, String oldPassword, String newPassword, UserContext userContext) {
-//
-//		UserDTO dto = findByLoginId(loginId, null);
-//
-//		if (dto != null && oldPassword.equals(dto.getPassword())) {
-//			dto.setPassword(newPassword);
-//			update(dto, userContext);
-//			return dto;
-//		} else {
-//			return null;
-//		}
-//	}
 }
