@@ -63,14 +63,27 @@ public class JWTRequestFilter extends OncePerRequestFilter {
 					SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 				}
 
+//				UserDTO dto = new UserDTO();
+//				dto.setLoginId(loginId);
+//
+//				System.out.println("request filter: " + dto.getLoginId());
+//
+//				UserContext context = new UserContext(dto);
+//
+//				// ThreadLocal me set
+//				UserContextHolder.setContext(context);
+				
 				UserDTO dto = new UserDTO();
+
 				dto.setLoginId(loginId);
 
-				System.out.println("request filter: " + dto.getLoginId());
+				// Extract userId from JWT token
+				Long userId = jwtUtil.extractUserId(jwtToken);
+				dto.setId(userId);
+
+				System.out.println("request filter userId: " + dto.getId());
 
 				UserContext context = new UserContext(dto);
-
-				// ThreadLocal me set
 				UserContextHolder.setContext(context);
 
 			} catch (Exception e) {

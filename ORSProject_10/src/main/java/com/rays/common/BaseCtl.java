@@ -32,14 +32,33 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 
 	protected UserContext userContext = null;
 
+//	@ModelAttribute
+//	public void setUserContext(HttpSession session) {
+//		userContext = (UserContext) session.getAttribute("userContext");
+//		if (userContext == null) {
+//			UserDTO dto = new UserDTO();
+//			dto.setLoginId("root@sunilos.com");
+//			userContext = new UserContext(dto);
+//		}
+//	}
+	
 	@ModelAttribute
 	public void setUserContext(HttpSession session) {
-		userContext = (UserContext) session.getAttribute("userContext");
-		if (userContext == null) {
-			UserDTO dto = new UserDTO();
-			dto.setLoginId("root@sunilos.com");
-			userContext = new UserContext(dto);
-		}
+
+	    // First get context from JWT ThreadLocal
+	    userContext = UserContextHolder.getContext();
+
+	    // If JWT context is not available, check session
+	    if (userContext == null) {
+	        userContext = (UserContext) session.getAttribute("userContext");
+	    }
+
+	    // Fallback only if both are unavailable
+	    if (userContext == null) {
+	        UserDTO dto = new UserDTO();
+	        dto.setLoginId("root@sunilos.com");
+	        userContext = new UserContext(dto);
+	    }
 	}
 
 	public ORSResponse validate(BindingResult bindingResult) {
@@ -83,7 +102,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 					return res;
 				}
 				baseService.update(dto, userContext);
-				res.addData(dto.getId());
+				res.addData(dto);
 				res.addMessage(dto.getTableName() + " updated successfully..!!");
 			} else {
 				if (dto.getUniqueKey() != null && !dto.getUniqueKey().equals("")) {
