@@ -4,12 +4,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,11 +23,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.rays.dto.UserDTO;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServiceInt<T>>  extends BaseReportCtl {
-
+public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServiceInt<T>>
+		extends BaseReportCtl<F, T, S> {
+	
 	@Autowired
 	protected S baseService;
 
@@ -36,33 +34,14 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 
 	protected UserContext userContext = null;
 
-//	@ModelAttribute
-//	public void setUserContext(HttpSession session) {
-//		userContext = (UserContext) session.getAttribute("userContext");
-//		if (userContext == null) {
-//			UserDTO dto = new UserDTO();
-//			dto.setLoginId("root@sunilos.com");
-//			userContext = new UserContext(dto);
-//		}
-//	}
-	
 	@ModelAttribute
 	public void setUserContext(HttpSession session) {
-
-	    // First get context from JWT ThreadLocal
-	    userContext = UserContextHolder.getContext();
-
-	    // If JWT context is not available, check session
-	    if (userContext == null) {
-	        userContext = (UserContext) session.getAttribute("userContext");
-	    }
-
-	    // Fallback only if both are unavailable
-	    if (userContext == null) {
-	        UserDTO dto = new UserDTO();
-	        dto.setLoginId("root@sunilos.com");
-	        userContext = new UserContext(dto);
-	    }
+		userContext = UserContextHolder.getContext();
+		if (userContext == null) {
+			UserDTO dto = new UserDTO();
+			dto.setLoginId("root@sunilos.com");
+			userContext = new UserContext(dto);
+		}
 	}
 
 	public ORSResponse validate(BindingResult bindingResult) {
@@ -84,8 +63,6 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		return res;
 	}
 
-	//http://localhost:8080/User/save = post (Add)
-	//http://localhost:8080/User/save = post (Update)
 	@PostMapping("/save")
 	public ORSResponse save(@RequestBody @Valid F form, BindingResult bindingResult) {
 
@@ -118,6 +95,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 					}
 				}
 				baseService.add(dto, userContext);
+				res.addData(dto);
 				res.addMessage(dto.getTableName() + " added successfully..!!");
 			}
 		} catch (Exception e) {
@@ -127,9 +105,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		}
 		return res;
 	}
-	
-	
-    //http://localhost:8080/User/get/1 = get
+
 	@GetMapping("get/{id}")
 	public ORSResponse get(@PathVariable long id) {
 		ORSResponse res = new ORSResponse(true);
@@ -143,8 +119,6 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		return res;
 	}
 
-	//http://localhost:8080/User/deleteMany/10?pageNo=0
-    //http://localhost:8080/User/deleteMany/1,2?pageNo=0
 	@PostMapping("deleteMany/{ids}")
 	public ORSResponse deleteMany(@PathVariable String[] ids, @RequestParam("pageNo") String pageNo,
 			@RequestBody F form) {
@@ -154,7 +128,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 			for (String id : ids) {
 				baseService.delete(Long.parseLong(id), userContext);
 			}
-			
+
 			T dto = (T) form.getDto();
 
 			List<T> list = baseService.search(dto, Integer.parseInt(pageNo), pageSize, userContext);
@@ -176,9 +150,7 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		}
 		return res;
 	}
-	
-	
-    //http://localhost:8080/User/search/0 = post
+
 	@RequestMapping(value = "/search/{pageNo}", method = { RequestMethod.GET, RequestMethod.POST })
 	public ORSResponse search(@RequestBody F form, @PathVariable int pageNo) {
 
@@ -203,6 +175,12 @@ public class BaseCtl<F extends BaseForm, T extends BaseDTO, S extends BaseServic
 		return res;
 	}
 	
-	
-	
+	@PostMapping("/report")
+	public void report(
+	        @RequestBody F form,
+	        @RequestParam(defaultValue = PDF) String type,
+	        HttpServletResponse response) {
+
+	    generateReport(form, baseService, userContext, type, response);
+	}
 }

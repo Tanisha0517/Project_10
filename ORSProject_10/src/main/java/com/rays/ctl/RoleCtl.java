@@ -57,14 +57,4 @@ public class RoleCtl extends BaseCtl<RoleForm, RoleDTO, RoleServiceInt> {
 //		
 //	}
 	
-	@GetMapping(value = "/report",
-	        produces = MediaType.APPLICATION_PDF_VALUE)
-	public ResponseEntity<byte[]> generateRoleReport() throws Exception {
-
-	    List<RoleDTO> list = baseService.search(new RoleDTO(), userContext);
-
-	    byte[] pdf = baseService.generateRoleReport(list);
-
-	    return getPdfResponse(pdf, "RoleReport.pdf");
 	}
-}

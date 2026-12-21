@@ -170,14 +170,4 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		return res;
 	}
 	
-	@GetMapping(value = "/report",
-	        produces = MediaType.APPLICATION_PDF_VALUE)
-	public ResponseEntity<byte[]> generateUserReport() throws Exception {
-
-	    List<UserDTO> list = baseService.search(new UserDTO(), userContext);
-
-	    byte[] pdf = baseService.generateUserReport(list);
-
-	    return getPdfResponse(pdf, "UserReport.pdf");
-	}
 }
