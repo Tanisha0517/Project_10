@@ -1,28 +1,8 @@
-// import { Component } from '@angular/core';
-// import { ActivatedRoute } from '@angular/router';
-// import { BaseCtl } from '../base.component';
-// import { ServiceLocatorService } from '../service-locator.service';
-
-// @Component({
-//   selector: 'app-user',
-//   templateUrl: './user.component.html'
-// })
-// export class UserComponent extends BaseCtl {
-
-//   constructor(public locator: ServiceLocatorService, route: ActivatedRoute) {
-//     super(locator.endpoints.USER, locator, route);
-//   }
-
-// }
-
-
-
 import { Component } from '@angular/core';
-import { HttpserviceService } from '../httpservice.service';
-import { ServiceLocatorService } from '../service-locator.service';
 import { ActivatedRoute } from '@angular/router';
+import { ServiceLocatorService } from '../service-locator.service';
 import { BaseCtl } from '../base.component';
-
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-user',
@@ -31,28 +11,65 @@ import { BaseCtl } from '../base.component';
 })
 export class UserComponent extends BaseCtl {
 
-  constructor(public locator: ServiceLocatorService, route: ActivatedRoute) {
-     super(locator.endpoints.USER, locator, route);
-   }
+  fileToUpload: any = null;
 
-// constructor(private httpService: HttpserviceService) { }
-  
-//     form: any = {
-//       data: {},
-//       message: '',
-//     };
+  constructor(public locator: ServiceLocatorService, route: ActivatedRoute, public httpClient: HttpClient) {
+    super(locator.endpoints.USER, locator, route);
+  }
 
 
-//     save() {
-//     this.httpService.post('http://localhost:8080/User/save', this.form.data, (res: any) => {
+  onFileSelect(event: any) {
+    this.fileToUpload = event.target.files.item(0);
+    console.log(this.fileToUpload);
+  }
 
-//       console.log(res);
-//       this.form.message = "User saved successfully";
 
-//     });
-//   }
-  
+  override submit() {
+    this.httpClient.post('http://localhost:8080/User/save', this.form.data).subscribe((res: any) => {
+      console.log('res => ', res)
+
+      this.form.message = '';
+      this.form.inputerror = {};
+
+      if (res.result.message) {
+        this.form.message = res.result.message;
+      }
+
+      if (!res.success) {
+        this.form.inputerror = res.result.inputerror;
+      }
+
+      this.form.data.id = res.result.data.id;
+
+      this.myFile();
+    });
+  }
+
+  myFile() {
+
+    const formData = new FormData();
+    formData.append('file', this.fileToUpload);
+    return this.httpClient.post("http://localhost:8080/User/profilePic/" + this.form.data.id, formData).subscribe((res: any) => {
+      console.log(this.fileToUpload);
+    }, error => {
+      console.log(error);
+    });
+  }
 
 }
 
 
+// export class UserComponent {
+//   form:any = {
+//     data: {},
+//     message: ''
+//   }
+//   constructor(private httpservice: HttpserviceService) { }
+
+//   save() {
+//     console.log('Save button clicked');
+//     this.httpservice.post('http://localhost:8080/User/save', this.form.data, (response: any) => {
+//       console.log('Response from server:', response);
+//       this.form.message = response.result.message;
+//     });
+//   }

@@ -2,8 +2,10 @@
     <tr>
         <td width="90%">
             <a [routerLink]="['/dashboard']"><b>Dashboard</b></a> |
+            <a [routerLink]="['/signup']"><b>Signup</b></a> |
             <a *ngIf="!isLogin()" [routerLink]="['/login']"><b>{{ 'Links.Login' | translate }}</b></a>
             <a *ngIf="isLogin()" (click)="logout()"><font color="blue"><b>{{ 'Links.Logout' | translate }}</b></font></a> |
+            <!-- <a [routerLink]="['/signup']"><b>Signup</b></a> | -->
             <select #locale (change)="changeLocale(locale.value)">
                 <option value="0">{{ 'LocaleSelect.Select' | translate }}</option>
                 <option value="en">{{ 'LocaleSelect.English' | translate }}</option>

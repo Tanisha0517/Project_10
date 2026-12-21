@@ -1,7 +1,9 @@
+
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BaseListCtl } from '../base-list.component';
 import { ServiceLocatorService } from '../service-locator.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-studentlist',
@@ -10,7 +12,46 @@ import { ServiceLocatorService } from '../service-locator.service';
 })
 export class StudentlistComponent extends BaseListCtl {
 
-  constructor(locator: ServiceLocatorService, route: ActivatedRoute) {
+  constructor(
+    locator: ServiceLocatorService,
+    route: ActivatedRoute,
+    private http: HttpClient
+  ) {
     super(locator.endpoints.STUDENT, locator, route);
+  }
+
+  generateReport(type: string) {
+
+    this.http.post(
+      'http://localhost:8080/Student/report?type=' + type,
+      this.form,
+      {
+        responseType: 'blob',
+        withCredentials: true
+      }
+    ).subscribe(
+      (response: Blob) => {
+
+        const fileName = 'StudentReport.' + type;
+
+        const blob = new Blob([response], {
+          type: type === 'pdf'
+            ? 'application/pdf'
+            : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        });
+
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        link.click();
+
+        window.URL.revokeObjectURL(url);
+      },
+      (error) => {
+        console.log('Report generation failed', error);
+      }
+    );
   }
 }

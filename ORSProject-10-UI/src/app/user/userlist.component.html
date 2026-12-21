@@ -13,10 +13,12 @@
             <tr>
                 <td align="center">
                     <label><b>First Name: </b></label>
-                    <input type="text" name="firstName" [(ngModel)]="form.searchParams.firstName" placeholder="Enter First Name">&nbsp;
+                    <input type="text" name="firstName" [(ngModel)]="form.searchParams.firstName"
+                        placeholder="Enter First Name">&nbsp;
 
                     <label><b>Login Id: </b></label>
-                    <input type="text" name="loginId" [(ngModel)]="form.searchParams.loginId" placeholder="Enter Email ID">&nbsp;
+                    <input type="text" name="loginId" [(ngModel)]="form.searchParams.loginId"
+                        placeholder="Enter Email ID">&nbsp;
 
                     <label><b>Role: </b></label>
                     <select name="roleId" [(ngModel)]="form.searchParams.roleId" style="width: 165px;">
@@ -36,6 +38,7 @@
             <tr style="background-color: #e1e6f1e3;">
                 <th><input type="checkbox" [(ngModel)]="isMasterSel" (change)="checkUncheckAll($event)" /></th>
                 <th>S.No</th>
+                <th>Profile Photo</th>
                 <th>First Name</th>
                 <th>Last Name</th>
                 <th>Login Id</th>
@@ -51,6 +54,10 @@
                 <td><input type="checkbox" #checkboxes (change)="checklistUpdate()" [id]="m.id" [value]="isMasterSel">
                 </td>
                 <td>{{(form.pageNo*5)+i+ 1}}</td>
+                <td>
+                    <img [src]="'http://localhost:8080/User/profilePic/' + m.id" (error)="onImageError($event)"
+                        width="50" height="50" style="border-radius: 50%; object-fit: cover;">
+                </td>
                 <td>{{m.firstName}}</td>
                 <td>{{m.lastName}}</td>
                 <td>{{m.loginId}}</td>
@@ -70,7 +77,8 @@
                 <td style="width: 25%"><button (click)="previous()" [disabled]="form.pageNo == 0">previous</button></td>
                 <td align="center" style="width: 25%"><button (click)="forward('/user')">new</button></td>
                 <td align="center" style="width: 25%"><button (click)="deleteMany()">delete</button></td>
-                <td style="width: 25%" align="right"><button (click)="next()" [disabled]="form.nextListSize == 0">next</button></td>
+                <td style="width: 25%" align="right"><button (click)="next()"
+                        [disabled]="form.nextListSize == 0">next</button></td>
             </tr>
         </table>
     </div>

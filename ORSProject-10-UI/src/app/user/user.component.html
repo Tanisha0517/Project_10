@@ -35,7 +35,7 @@
 
         <tr>
             <th align="left">Date of Birth<span style="color: red">*</span></th>
-            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'" placeholder="Select Date of Birth" style="width: 97%;"></td>
+            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'" placeholder="Select Date of Birth"></td>
             <td style="position: fixed; color: red;">{{form.inputerror.dob}}</td>
         </tr>
 
@@ -73,6 +73,17 @@
             <td><input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile" maxlength="10" placeholder="Enter Alternate Mobile No."></td>
             <td style="position: fixed; color: red;">{{form.inputerror.alternateMobile}}</td>
         </tr>
+
+        <tr>
+            <th align="left">Image<span style="color: red">*</span></th>
+            <input type="file" name="imageId" (change)="onFileSelect($event)"
+                accept="image/*"
+                style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+            <td style="color: red; font-size: 13px; margin-left: 160px;">
+                {{form.inputerror.image}}</td>
+        </tr>
+          
 
         <tr>
             <th align="left">Status<span style="color: red">*</span></th>

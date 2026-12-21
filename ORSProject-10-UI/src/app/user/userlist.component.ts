@@ -13,4 +13,9 @@ export class UserListComponent extends BaseListCtl {
     super(locator.endpoints.USER, locator, route);
   }
 
+  onImageError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.src = 'assets/images/image.png';
+}
+
 }
