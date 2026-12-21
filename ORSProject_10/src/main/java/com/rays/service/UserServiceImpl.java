@@ -2,11 +2,13 @@ package com.rays.service;
 
 import java.sql.Timestamp;
 import java.util.Date;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.rays.common.BaseReportService;
 import com.rays.common.BaseServiceImpl;
 import com.rays.common.UserContext;
 import com.rays.dao.UserDAOInt;
@@ -73,5 +75,16 @@ public class UserServiceImpl extends BaseServiceImpl<UserDTO, UserDAOInt> implem
 		} else {
 			return null;
 		}
+	}
+	
+	@Autowired
+	private BaseReportService baseReportService;
+
+	@Override
+	public byte[] generateUserReport(List<UserDTO> list)
+	        throws Exception {
+
+	    return baseReportService.generateReport(
+	            list, "/reports/user_report.jrxml");
 	}
 }

@@ -1,7 +1,11 @@
 package com.rays.ctl;
 
 import java.util.List;
+import com.rays.common.BaseReportCtl;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,7 +30,8 @@ public class RoleCtl extends BaseCtl<RoleForm, RoleDTO, RoleServiceInt> {
 		res.addResult("roleList", list);
 		return res;
 	}
-
+	
+	
 //	@Autowired
 //	private RoleServiceInt service;
 //
@@ -51,4 +56,15 @@ public class RoleCtl extends BaseCtl<RoleForm, RoleDTO, RoleServiceInt> {
 //		return res;
 //		
 //	}
+	
+	@GetMapping(value = "/report",
+	        produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateRoleReport() throws Exception {
+
+	    List<RoleDTO> list = baseService.search(new RoleDTO(), userContext);
+
+	    byte[] pdf = baseService.generateRoleReport(list);
+
+	    return getPdfResponse(pdf, "RoleReport.pdf");
+	}
 }

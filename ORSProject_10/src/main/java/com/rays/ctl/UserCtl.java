@@ -8,6 +8,8 @@ import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -166,5 +168,16 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		res.addMessage("Password has been changed");
 
 		return res;
+	}
+	
+	@GetMapping(value = "/report",
+	        produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateUserReport() throws Exception {
+
+	    List<UserDTO> list = baseService.search(new UserDTO(), userContext);
+
+	    byte[] pdf = baseService.generateUserReport(list);
+
+	    return getPdfResponse(pdf, "UserReport.pdf");
 	}
 }
