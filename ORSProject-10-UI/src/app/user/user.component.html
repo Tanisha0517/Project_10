@@ -1,7 +1,21 @@
 <app-navbar></app-navbar>
 <div align="center">
+
+
     <h1 *ngIf="!form.data.id" align="center" style="margin-bottom: 5px; color: navy">Add User</h1>
     <h1 *ngIf="form.data.id>0" align="center" style="margin-bottom: 5px; color: navy">Update User</h1>
+
+    <img *ngIf="form.data.id" [src]="'http://localhost:8080/User/profilePic/' + form.data.id" width="120" height="120"
+        style="border-radius: 50%; object-fit: cover;">
+
+    <tr>
+        <th align="left">Image<span style="color: red">*</span></th>
+        <input type="file" name="imageId" (change)="onFileSelect($event)" accept="image/*" style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+        <td style="color: red; font-size: 13px; margin-left: 160px;">
+            {{form.inputerror.image}}</td>
+    </tr>
+
 
     <div style="height: 20px; margin-bottom: 10px; text-align: center;">
         <h3 style="margin: 0; color: green;" *ngIf="!form.error && form.message">{{ form.message }}</h3>
@@ -11,7 +25,8 @@
     <table>
         <tr>
             <th align="left">First Name<span style="color: red">*</span></th>
-            <td><input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter First Name"></td>
+            <td><input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter First Name">
+            </td>
             <td style="position: fixed; color: red;">{{form.inputerror.firstName}}</td>
         </tr>
 
@@ -29,13 +44,15 @@
 
         <tr>
             <th align="left">Password<span style="color: red">*</span></th>
-            <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter Password"></td>
+            <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter Password">
+            </td>
             <td style="position: fixed; color: red;">{{form.inputerror.password}}</td>
         </tr>
 
         <tr>
             <th align="left">Date of Birth<span style="color: red">*</span></th>
-            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'" placeholder="Select Date of Birth"></td>
+            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'"
+                    placeholder="Select Date of Birth"></td>
             <td style="position: fixed; color: red;">{{form.inputerror.dob}}</td>
         </tr>
 
@@ -64,26 +81,19 @@
 
         <tr>
             <th align="left">Mobile<span style="color: red">*</span></th>
-            <td><input type="text" name="phone" [(ngModel)]="form.data.phone" maxlength="10" placeholder="Enter Mobile No."></td>
+            <td><input type="text" name="phone" [(ngModel)]="form.data.phone" maxlength="10"
+                    placeholder="Enter Mobile No."></td>
             <td style="position: fixed; color: red;">{{form.inputerror.phone}}</td>
         </tr>
 
         <tr>
             <th align="left">Alternate Mobile<span style="color: red">*</span></th>
-            <td><input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile" maxlength="10" placeholder="Enter Alternate Mobile No."></td>
+            <td><input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile" maxlength="10"
+                    placeholder="Enter Alternate Mobile No."></td>
             <td style="position: fixed; color: red;">{{form.inputerror.alternateMobile}}</td>
         </tr>
 
-        <tr>
-            <th align="left">Image<span style="color: red">*</span></th>
-            <input type="file" name="imageId" (change)="onFileSelect($event)"
-                accept="image/*"
-                style="width: 65%; padding: 8px; border: 1px solid #ccc;
-                       border-radius: 4px;">
-            <td style="color: red; font-size: 13px; margin-left: 160px;">
-                {{form.inputerror.image}}</td>
-        </tr>
-          
+
 
         <tr>
             <th align="left">Status<span style="color: red">*</span></th>
@@ -108,4 +118,3 @@
         </tr>
     </table>
 </div>
-

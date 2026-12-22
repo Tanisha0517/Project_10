@@ -49,9 +49,9 @@ export class BaseListCtl extends BaseCtl {
         this.form.error = false;
         this.deleteRecordList = [];
 
-        this.checkboxes.forEach(cb => {
-            if (cb.nativeElement.checked) {
-                this.deleteRecordList.push(cb.nativeElement.id);
+        this.checkboxes.forEach(checkbox => {
+            if (checkbox.nativeElement.checked) {
+                this.deleteRecordList.push(checkbox.nativeElement.id);
             }
         });
 

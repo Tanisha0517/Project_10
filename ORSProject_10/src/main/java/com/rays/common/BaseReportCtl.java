@@ -173,7 +173,8 @@ public abstract class BaseReportCtl<
 
                 response.setHeader(
                         "Content-Disposition",
-                        "attachment; filename=Report.pdf");
+                       
+                        "inline; filename=UserReport.pdf");
 
                 JasperExportManager.exportReportToPdfStream(
                         jasperPrint,
