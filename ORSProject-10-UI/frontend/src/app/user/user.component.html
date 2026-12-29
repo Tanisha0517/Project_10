@@ -1,0 +1,307 @@
+<app-navbar></app-navbar>
+<div align="center">
+
+
+    <h1 *ngIf="!form.data.id" align="center" style="margin-bottom: 5px; color: navy">Add User</h1>
+    <h1 *ngIf="form.data.id>0" align="center" style="margin-bottom: 5px; color: navy">Update User</h1>
+
+    <!-- PROFILE IMAGE -->
+
+         <div>
+            <img [src]= "form.data.id ? 'http://localhost:8080/User/profilePic/' + form.data.id : 'assets/images/default.png'"
+            (error) = "$any($event.target).src = 'assets/images/default.png' " width="60"
+             height="60" class="rounded-circle border" style="object-fit: cover;">
+
+        </div>
+    <tr>
+        <th align="left">Image<span style="color: red">*</span></th>
+        <input type="file" name="imageId" (change)="onFileSelect($event)" accept="image/*" style="width: 65%; padding: 8px; border: 1px solid #ccc;
+                       border-radius: 4px;">
+        <td style="color: red; font-size: 13px; margin-left: 160px;">
+            {{form.inputerror.image}}</td>
+    </tr>
+
+
+    <div style="height: 20px; margin-bottom: 10px; text-align: center;">
+        <h3 style="margin: 0; color: green;" *ngIf="!form.error && form.message">{{ form.message }}</h3>
+        <h3 style="margin: 0; color: red;" *ngIf="form.error && form.message">{{ form.message }}</h3>
+    </div>
+
+    <table>
+        <tr>
+            <th align="left">First Name<span style="color: red">*</span></th>
+            <td><input type="text" name="firstName" [(ngModel)]="form.data.firstName" placeholder="Enter First Name">
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.firstName}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Last Name<span style="color: red">*</span></th>
+            <td><input type="text" name="lastName" [(ngModel)]="form.data.lastName" placeholder="Enter Last Name"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.lastName}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Login Id<span style="color: red">*</span></th>
+            <td><input type="text" name="loginId" [(ngModel)]="form.data.loginId" placeholder="Enter Login ID"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.loginId}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Password<span style="color: red">*</span></th>
+            <td><input type="password" name="password" [(ngModel)]="form.data.password" placeholder="Enter Password">
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.password}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Date of Birth<span style="color: red">*</span></th>
+            <td><input type="date" name="dob" [(ngModel)]="form.data.dob" [ngModel]="form.data.dob | date:'yyyy-MM-dd'"
+                    placeholder="Select Date of Birth"></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.dob}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Gender<span style="color: red">*</span></th>
+            <td>
+                <select name="gender" [(ngModel)]="form.data.gender" style="width: 170px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.gender}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Role<span style="color: red">*</span></th>
+            <td>
+                <select name="roleId" [(ngModel)]="form.data.roleId" style="width: 170px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.roleList" [value]="obj.key">{{obj.value}}</option>
+                </select>
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.roleId}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Mobile<span style="color: red">*</span></th>
+            <td><input type="text" name="phone" [(ngModel)]="form.data.phone" maxlength="10"
+                    placeholder="Enter Mobile No."></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.phone}}</td>
+        </tr>
+
+        <tr>
+            <th align="left">Alternate Mobile<span style="color: red">*</span></th>
+            <td><input type="text" name="alternateMobile" [(ngModel)]="form.data.alternateMobile" maxlength="10"
+                    placeholder="Enter Alternate Mobile No."></td>
+            <td style="position: fixed; color: red;">{{form.inputerror.alternateMobile}}</td>
+        </tr>
+
+
+
+        <tr>
+            <th align="left">Status<span style="color: red">*</span></th>
+            <td>
+                <select name="status" [(ngModel)]="form.data.status" style="width: 170px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.status}}</td>
+        </tr>
+
+        <tr></tr>
+
+        <tr>
+            <th></th>
+            <td align="left" colspan="2">
+                <button (click)="submit()">save</button> &nbsp;
+                <button (click)="forward('/userlist')">list</button>
+            </td>
+        </tr>
+    </table>
+</div> 
+
+
+
+
+
+
+
+ <!-- <app-navbar></app-navbar>
+
+<div class="container-fluid d-flex justify-content-center align-items-start" style="background-color: #F7F4EF;
+            width: 100%;
+            padding: 4px 15px 5px 15px;">
+
+    <div class="card shadow-sm p-2 mx-auto" style="max-width: 720px;
+                width: 100%;
+                background-color: #FFFFFF;
+                border: 1px solid #E8DCD2;
+                border-radius: 12px;">
+
+        <h3 class="text-center mb-1" style="color: #263B50;">
+            <i class="bi bi-person-plus-fill me-2" style="color: #2563EB;"></i>
+            <span *ngIf="!form.data.id">Add User</span>
+            <span *ngIf="form.data.id > 0">Update User</span>
+        </h3>
+
+        PROFILE IMAGE 
+        <div class="text-center mb-1">
+
+
+            <img [src]= "form.data.id ? 'http://localhost:8080/User/profilePic/' + form.data.id : 'assets/images/default.png'"
+            (error) = "$any($event.target).src = 'assets/images/default.png' " width="60"
+             height="60" class="rounded-circle border" style="object-fit: cover;">
+
+        </div>
+
+         IMAGE UPLOAD --> 
+        <!-- <div class="text-center mb-1">
+
+            <label class="form-label fw-semibold mb-1">
+                <i class="bi bi-camera-fill me-1" style="color:#2563EB;"></i>
+                Profile Picture
+            </label>
+
+            <input type="file" class="form-control mx-auto" style="max-width:400px;" (change)="onFileSelect($event)"
+                accept="image/*">
+
+            <small class="text-danger">{{form.inputerror.image}}</small>
+
+        </div> -->
+
+        <!-- MESSAGE -->
+        <!-- <div class="text-center mb-1">
+            <h6 *ngIf="form.message" class="mb-1" [class.text-danger]="form.error" [class.text-success]="!form.error">
+                {{form.message}}
+            </h6>
+        </div>
+
+         USER FORM -->
+        <!-- <div class="row justify-content-center g-1">
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-person-fill me-1" style="color:#2563EB;"></i>
+                    First Name
+                </label>
+                <input type="text" class="form-control" [(ngModel)]="form.data.firstName">
+                <small class="text-danger">{{form.inputerror.firstName}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-person-fill me-1" style="color:#2563EB;"></i>
+                    Last Name
+                </label>
+                <input type="text" class="form-control" [(ngModel)]="form.data.lastName">
+                <small class="text-danger">{{form.inputerror.lastName}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-person-badge-fill me-1" style="color:#2563EB;"></i>
+                    Login ID
+                </label>
+                <input type="text" class="form-control" [(ngModel)]="form.data.loginId">
+                <small class="text-danger">{{form.inputerror.loginId}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-lock-fill me-1" style="color:#2563EB;"></i>
+                    Password
+                </label>
+                <input type="password" class="form-control" [(ngModel)]="form.data.password">
+                <small class="text-danger">{{form.inputerror.password}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-calendar-event-fill me-1" style="color:#2563EB;"></i>
+                    Date of Birth
+                </label>
+                <input type="date" class="form-control" [(ngModel)]="form.data.dob">
+                <small class="text-danger">{{form.inputerror.dob}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-gender-ambiguous me-1" style="color:#2563EB;"></i>
+                    Gender
+                </label>
+                <select class="form-select" [(ngModel)]="form.data.gender">
+                    <option value="undefined">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option> --> 
+                <!-- </select>
+                <small class="text-danger">{{form.inputerror.gender}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-person-gear me-1" style="color:#2563EB;"></i>
+                    Role
+                </label>
+                <select class="form-select" [(ngModel)]="form.data.roleId">
+                    <option value="0">Select Role</option>
+                    <option *ngFor="let obj of form.preload.roleList" [value]="obj.key">
+                        {{obj.value}}
+                    </option>
+                </select>
+                <small class="text-danger">{{form.inputerror.roleId}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-telephone-fill me-1" style="color:#2563EB;"></i>
+                    Mobile Number
+                </label>
+                <input type="text" class="form-control" maxlength="10" [(ngModel)]="form.data.phone">
+                <small class="text-danger">{{form.inputerror.phone}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-telephone me-1" style="color:#2563EB;"></i>
+                    Alternate Mobile
+                </label>
+                <input type="text" class="form-control" maxlength="10" [(ngModel)]="form.data.alternateMobile">
+                <small class="text-danger">{{form.inputerror.alternateMobile}}</small>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold mb-1">
+                    <i class="bi bi-toggle-on me-1" style="color:#2563EB;"></i>
+                    Status
+                </label>
+                <select class="form-select" [(ngModel)]="form.data.status">
+                    <option value="undefined">Select Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+                <small class="text-danger">{{form.inputerror.status}}</small>
+            </div>
+
+        </div>
+
+        BUTTONS -->
+        <!-- <div class="text-center mt-2 mb-0">
+            <button type="button" class="btn btn-primary px-4 me-2" (click)="submit()">
+                <i class="bi bi-check-circle me-1"></i>
+                Save
+            </button>
+
+            <button type="button" class="btn btn-outline-primary px-4" (click)="forward('/userlist')">
+                <i class="bi bi-list-ul me-1"></i>
+                List
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<app-footer></app-footer> -->

@@ -1,0 +1,633 @@
+<table>
+    <tr>
+        <td width="90%">
+            <a [routerLink]="['/dashboard']"><b>Dashboard</b></a> |
+            <a *ngIf="!isLogin()" [routerLink]="['/signup']"><b>Signup</b></a>
+            <span *ngIf="!isLogin()"> | </span> <a *ngIf="!isLogin()" [routerLink]="['/login']"><b>{{ 'Links.Login' |
+                    translate }}</b></a>
+            <a *ngIf="isLogin()" (click)="logout()">
+                <font color="blue"><b>{{ 'Links.Logout' | translate }}</b></font>
+            </a> |
+            <select #locale (change)="changeLocale(locale.value)">
+                <option value="0">{{ 'LocaleSelect.Select' | translate }}</option>
+                <option value="en">{{ 'LocaleSelect.English' | translate }}</option>
+                <option value="hi">{{ 'LocaleSelect.Hindi' | translate }}</option>
+            </select>
+        </td>
+
+    </tr>
+
+    <tr>
+        <td>
+            <h3 *ngIf="isLogin()">
+                <b>{{ 'Greetings.HiUser' | translate:{name: form.data.fname, role: form.data.role} }}</b>
+            </h3>
+            <h3 *ngIf="!isLogin()">
+                {{ 'Greetings.HiGuest' | translate }}
+            </h3>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2">
+            <div *ngIf="isLogin()">
+                <a (click)="forward()"><b>{{ 'Links.MyProfile' | translate }}</b></a> |
+                <a [routerLink]="['/changepassword']"><b>{{ 'Links.ChangePassword' | translate }}</b></a> |
+                <a [routerLink]="['/user']"><b>{{ 'Links.AddUser' | translate }}</b></a> |
+                <a [routerLink]="['/userlist']"><b>{{ 'Links.UserList' | translate }}</b></a> |
+                <a [routerLink]="['/role']"><b>{{ 'Links.AddRole' | translate }}</b></a> |
+                <a [routerLink]="['/rolelist']"><b>{{ 'Links.RoleList' | translate }}</b></a> |
+                <a [routerLink]="['/college']"><b>{{ 'Links.AddCollege' | translate }}</b></a> |
+                <a [routerLink]="['/collegelist']"><b>{{ 'Links.CollegeList' | translate }}</b></a> |
+                <a [routerLink]="['/student']"><b>{{ 'Links.AddStudent' | translate }}</b></a> |
+                <a [routerLink]="['/studentlist']"><b>{{ 'Links.StudentList' | translate }}</b></a> |
+                <a [routerLink]="['/marksheet']"><b>{{ 'Links.AddMarksheet' | translate }}</b></a> |
+                <a [routerLink]="['/marksheetlist']"><b>{{ 'Links.MarksheetList' | translate }}</b></a> |
+                <a [routerLink]="['/course']"><b>{{ 'Links.AddCourse' | translate }}</b></a> |
+                <a [routerLink]="['/courselist']"><b>{{ 'Links.CourseList' | translate }}</b></a> |
+                <a [routerLink]="['/subject']"><b>{{ 'Links.AddSubject' | translate }}</b></a> |
+                <a [routerLink]="['/subjectlist']"><b>{{ 'Links.SubjectList' | translate }}</b></a> |
+                <a [routerLink]="['/timetable']"><b>{{ 'Links.AddTimetable' | translate }}</b></a> |
+                <a [routerLink]="['/timetablelist']"><b>{{ 'Links.TimetableList' | translate }}</b></a> |
+                <a [routerLink]="['/faculty']"><b>{{ 'Links.AddFaculty' | translate }}</b></a> |
+                <a [routerLink]="['/facultylist']"><b>{{ 'Links.FacultyList' | translate }}</b></a> |
+            </div>
+        </td>
+    </tr>
+</table>
+<hr>
+<!-- ---------------------------------------------------------- -->
+
+
+
+<!-- <nav class="navbar navbar-expand-lg navbar-dark shadow-sm"
+     style="background-color: #171717;">
+
+    <div class="container-fluid px-4"> -->
+
+        <!-- ORS Brand -->
+        <!-- <a class="navbar-brand fw-bold"
+           [routerLink]="['/dashboard']"
+           style="color: #E6B65C; font-size: 26px;">
+            <i class="bi bi-mortarboard-fill me-2"></i>ORS
+        </a> -->
+
+        <!-- Mobile Toggle -->
+        <!-- <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav me-auto align-items-lg-center"> -->
+
+                <!-- Dashboard -->
+                <!-- <li class="nav-item">
+                    <a class="nav-link text-white"
+                       [routerLink]="['/dashboard']">
+                        <i class="bi bi-speedometer2 me-1"></i>
+                        Dashboard
+                    </a>
+                </li> -->
+
+                <!-- Guest Links -->
+                <!-- <li class="nav-item" *ngIf="!isLogin()">
+                    <a class="nav-link text-white"
+                       [routerLink]="['/signup']">
+                        <i class="bi bi-person-plus me-1"></i>
+                        Signup
+                    </a>
+                </li> -->
+
+                <!-- <li class="nav-item" *ngIf="!isLogin()">
+                    <a class="nav-link text-white"
+                       [routerLink]="['/login']">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        {{ 'Links.Login' | translate }}
+                    </a>
+                </li> -->
+
+                <!-- Logged In Links -->
+                <!-- <ng-container *ngIf="isLogin()"> -->
+
+                    <!-- User Management -->
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white"
+                           role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-people-fill me-1"></i> User
+                        </a>
+
+                        <ul class="dropdown-menu shadow">
+                            <li>
+                                <a class="dropdown-item" [routerLink]="['/user']">
+                                    {{ 'Links.AddUser' | translate }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" [routerLink]="['/userlist']">
+                                    {{ 'Links.UserList' | translate }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li> -->
+
+                    <!-- Role Management -->
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white"
+                           role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-shield-check me-1"></i> Role
+                        </a>
+
+                        <ul class="dropdown-menu shadow">
+                            <li>
+                                <a class="dropdown-item" [routerLink]="['/role']">
+                                    {{ 'Links.AddRole' | translate }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" [routerLink]="['/rolelist']">
+                                    {{ 'Links.RoleList' | translate }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li> -->
+
+                    <!-- Academic Management -->
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white"
+                           role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-mortarboard me-1"></i> Academics
+                        </a>
+
+                        <ul class="dropdown-menu shadow">
+
+                            <li><a class="dropdown-item" [routerLink]="['/college']">
+                                {{ 'Links.AddCollege' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/collegelist']">
+                                {{ 'Links.CollegeList' | translate }}
+                            </a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item" [routerLink]="['/student']">
+                                {{ 'Links.AddStudent' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/studentlist']">
+                                {{ 'Links.StudentList' | translate }}
+                            </a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item" [routerLink]="['/faculty']">
+                                {{ 'Links.AddFaculty' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/facultylist']">
+                                {{ 'Links.FacultyList' | translate }}
+                            </a></li>
+
+                        </ul>
+                    </li> -->
+
+                    <!-- Course Management -->
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white"
+                           role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-journal-bookmark-fill me-1"></i> Courses
+                        </a>
+
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" [routerLink]="['/course']">
+                                {{ 'Links.AddCourse' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/courselist']">
+                                {{ 'Links.CourseList' | translate }}
+                            </a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item" [routerLink]="['/subject']">
+                                {{ 'Links.AddSubject' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/subjectlist']">
+                                {{ 'Links.SubjectList' | translate }}
+                            </a></li>
+                        </ul>
+                    </li> -->
+
+                    <!-- Result Management -->
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white"
+                           role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-file-earmark-text me-1"></i> Results
+                        </a>
+
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" [routerLink]="['/marksheet']">
+                                {{ 'Links.AddMarksheet' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/marksheetlist']">
+                                {{ 'Links.MarksheetList' | translate }}
+                            </a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li><a class="dropdown-item" [routerLink]="['/timetable']">
+                                {{ 'Links.AddTimetable' | translate }}
+                            </a></li>
+                            <li><a class="dropdown-item" [routerLink]="['/timetablelist']">
+                                {{ 'Links.TimetableList' | translate }}
+                            </a></li>
+                        </ul>
+                    </li>
+
+                </ng-container>
+
+            </ul> -->
+
+            <!-- Language Selector -->
+            <!-- <div class="d-flex align-items-center gap-2 my-2">
+
+                <i class="bi bi-translate" style="color: #E6B65C;"></i>
+
+                <select #locale class="form-select form-select-sm"
+                        style="width: auto; background-color: #FFFCF7;
+                               color: #853D32; border-color: #E6B65C;"
+                        (change)="changeLocale(locale.value)">
+
+                    <option value="0">{{ 'LocaleSelect.Select' | translate }}</option>
+                    <option value="en">{{ 'LocaleSelect.English' | translate }}</option>
+                    <option value="hi">{{ 'LocaleSelect.Hindi' | translate }}</option>
+
+                </select>
+ -->
+                <!-- Profile Dropdown -->
+                <!-- <div class="dropdown" *ngIf="isLogin()">
+
+                    <button class="btn dropdown-toggle"
+                            type="button" data-bs-toggle="dropdown"
+                            style="background-color: #E6B65C; color: #171717;">
+
+                        <i class="bi bi-person-circle me-1"></i>
+                        {{ form.data.fname }}
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                        <li>
+                            <a class="dropdown-item" (click)="forward()">
+                                <i class="bi bi-person me-2"></i>
+                                {{ 'Links.MyProfile' | translate }}
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" [routerLink]="['/changepassword']">
+                                <i class="bi bi-key me-2"></i>
+                                {{ 'Links.ChangePassword' | translate }}
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item text-danger" (click)="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                {{ 'Links.Logout' | translate }}
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</nav> -->
+
+<!-- Greeting Bar -->
+<!-- <div class="container-fluid px-4 py-2 shadow-sm"
+     style="background-color: #F7F1E7; border-bottom: 3px solid #E6B65C;">
+
+    <div *ngIf="isLogin()" style="color: #853D32;">
+        <i class="bi bi-person-circle me-2"></i>
+        <b>{{ 'Greetings.HiUser' | translate:{name: form.data.fname, role: form.data.role} }}</b>
+    </div>
+
+    <div *ngIf="!isLogin()" style="color: #853D32;">
+        <i class="bi bi-person-circle me-2"></i>
+        <b>{{ 'Greetings.HiGuest' | translate }}</b>
+    </div>
+
+</div> -->
+
+
+
+
+
+
+<!-- --------------------------- -->
+
+<!-- <nav class="navbar navbar-expand-xxl shadow-sm px-4 py-3"
+     style="background-color: #FFFFFF;
+            border-bottom: 3px solid #E8DCD2;">
+
+    <div class="container-fluid"> -->
+
+        <!-- ORS BRAND -->
+        <!-- <a class="navbar-brand d-flex align-items-center me-4"
+           [routerLink]="['/dashboard']">
+
+            <i class="bi bi-mortarboard-fill me-2"
+               style="font-size: 34px; color: #2563EB;"></i>
+
+            <div>
+                <div style="font-size: 28px; font-weight: 700; color: #2563EB; line-height: 1;">
+                    ORS
+                </div>
+                <small style="font-size: 10px; letter-spacing: 2px; color: #8E9EC4;">
+                    ONLINE RESULT SYSTEM
+                </small>
+            </div>
+        </a> -->
+
+        <!-- TOGGLER -->
+        <!-- <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xxl-center gap-xxl-1"> -->
+
+                <!-- DASHBOARD -->
+                <!-- <li class="nav-item">
+                    <a class="nav-link fw-semibold px-2 text-nowrap"
+                       [routerLink]="['/dashboard']">
+                        <i class="bi bi-speedometer2 me-1 text-primary"></i>
+                        Dashboard
+                    </a>
+                </li> -->
+
+                <!-- ADMINISTRATION -->
+                <!-- <li class="nav-item dropdown" *ngIf="isLogin()">
+                    <a class="nav-link dropdown-toggle fw-semibold px-2"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-gear me-1 text-primary"></i>
+                        Administration
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><h6 class="dropdown-header fw-bold">User Management</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/user']">
+                                <i class="bi bi-person-plus text-warning me-2"></i>
+                                Add User
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/userlist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                User List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Role Management</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/role']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Role
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/rolelist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Role List
+                            </a>
+                        </li>
+                    </ul>
+                </li> -->
+
+                <!-- ACADEMIC -->
+                <!-- <li class="nav-item dropdown" *ngIf="isLogin()">
+                    <a class="nav-link dropdown-toggle fw-semibold px-2"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-mortarboard me-1 text-primary"></i>
+                        Academic
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><h6 class="dropdown-header fw-bold">College</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/college']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add College
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/collegelist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                College List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Course</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/course']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Course
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/courselist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Course List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Subject</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/subject']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Subject
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/subjectlist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Subject List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Faculty</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/faculty']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Faculty
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/facultylist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Faculty List
+                            </a>
+                        </li>
+                    </ul>
+                </li> -->
+
+                <!-- EXAMINATION -->
+                <!-- <li class="nav-item dropdown" *ngIf="isLogin()">
+                    <a class="nav-link dropdown-toggle fw-semibold px-2"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-file-earmark-text me-1 text-primary"></i>
+                        Examination
+                    </a>
+
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><h6 class="dropdown-header fw-bold">Student</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/student']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Student
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/studentlist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Student List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Marksheet</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/marksheet']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Marksheet
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/marksheetlist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Marksheet List
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li><h6 class="dropdown-header fw-bold">Timetable</h6></li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/timetable']">
+                                <i class="bi bi-plus-circle text-warning me-2"></i>
+                                Add Timetable
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" [routerLink]="['/timetablelist']">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Timetable List
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+ -->
+                <!-- GUEST -->
+                <!-- <li class="nav-item" *ngIf="!isLogin()">
+                    <span class="nav-link fw-semibold text-nowrap">
+                        {{ 'Greetings.HiGuest' | translate }}
+                    </span>
+                </li>
+
+                <li class="nav-item" *ngIf="!isLogin()">
+                    <a class="nav-link fw-semibold text-nowrap"
+                       [routerLink]="['/signup']">
+                        <i class="bi bi-person-plus me-1"></i>
+                        Signup
+                    </a>
+                </li>
+
+                <li class="nav-item" *ngIf="!isLogin()">
+                    <a class="nav-link fw-semibold text-nowrap"
+                       [routerLink]="['/login']">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        {{ 'Links.Login' | translate }}
+                    </a>
+                </li> -->
+
+                <!-- USER GREETING -->
+                <!-- <li class="nav-item" *ngIf="isLogin()">
+                    <span class="nav-link fw-semibold text-nowrap">
+                        <i class="bi bi-person-check-fill me-1 text-primary"></i>
+                        Hi, {{form.data.fname}} ({{form.data.role}})
+                    </span>
+                </li> -->
+
+                <!-- PROFILE -->
+                <!-- <li class="nav-item dropdown" *ngIf="isLogin()">
+                    <a class="nav-link dropdown-toggle fw-semibold px-2 text-nowrap"
+                       href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1 text-primary"></i>
+                        Profile
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li>
+                            <a class="dropdown-item py-2" (click)="forward()">
+                                <i class="bi bi-person me-2 text-primary"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2"
+                               [routerLink]="['/changepassword']">
+                                <i class="bi bi-key me-2 text-warning"></i>
+                                Change Password
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item py-2 text-danger"
+                               (click)="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </li> -->
+
+                <!-- LANGUAGE -->
+                <!-- <li class="nav-item ms-xxl-2">
+                    <select #locale
+                            class="form-select"
+                            style="width: 125px; min-width: 125px;"
+                            (change)="changeLocale(locale.value)">
+                        <option value="0">Language</option>
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav> -->
