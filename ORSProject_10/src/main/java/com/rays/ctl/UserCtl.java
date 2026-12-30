@@ -34,20 +34,24 @@ import com.rays.service.AttachmentService;
 import com.rays.service.RoleServiceInt;
 import com.rays.service.UserServiceInt;
 
+/**
+ * 
+ */
+/**
+ * 
+ */
 @RestController
 @RequestMapping(value = "/User")
 public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 
 	@Autowired
 	RoleServiceInt roleService;
-	
+
 	@Autowired
 	AttachmentService attachmentService;
-	
+
 	@Autowired
 	UserServiceInt userService;
-	
-
 
 	@GetMapping("preload")
 	public ORSResponse preload() {
@@ -59,8 +63,7 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		return res;
 
 	}
-	
-	
+
 	@PostMapping("myProfile")
 	public ORSResponse myProfile(@RequestBody @Valid MyProfileForm form, BindingResult bindingResult) {
 
@@ -78,7 +81,7 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		dto.setGender(form.getGender());
 
 		baseService.update(dto, userContext);
-		
+
 		res.setSuccess(true);
 		res.addMessage("Your Profile updated successfully..!!");
 
@@ -145,7 +148,7 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 		}
 
 	}
-	
+
 	@PostMapping("changePassword")
 	public ORSResponse changePassword(@RequestBody @Valid ChangePasswordForm form, BindingResult bindingResult) {
 
@@ -169,5 +172,5 @@ public class UserCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 
 		return res;
 	}
-	
+
 }

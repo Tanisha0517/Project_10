@@ -19,7 +19,7 @@ export class AuthServiceService implements HttpInterceptor {
       req = req.clone({
         setHeaders: {
           "withCredentials": "true",
-          "name": "Sawan",
+          "name": "Tanisha",
           Authorization: this.token
         }
       })

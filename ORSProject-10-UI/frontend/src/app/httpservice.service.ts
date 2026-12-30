@@ -27,14 +27,33 @@ export class HttpserviceService {
     });
   }
 
-  private handleError(error: any): void {
-    console.error('Request failed', error);
-    if (error.status === 401) {
-      localStorage.clear();
-      this.router.navigate(['/login'], {
-        queryParams: { errorMessage: error.error.error }
+  private handleError(error: any, callback?: any) {
+
+
+    let message = '';
+
+    if (error.status === 0) {
+      message = 'Backend server is down';
+    }
+
+    else if (error.status === 503) {
+      message = error.error?.result?.message || 'Database server down!!';
+    }
+
+
+    else if (error.status === 500) {
+      message = 'Internal server error';
+    }
+
+    this.router.navigate([this.router.url], {
+      queryParams: { errorMessage: message }
+    });
+
+    if (callback) {
+      callback({
+        success: false,
+        result: { message }
       });
     }
   }
-
 }

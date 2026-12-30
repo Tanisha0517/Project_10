@@ -70,6 +70,8 @@ public class LoginCtl extends BaseCtl<UserForm, UserDTO, UserServiceInt> {
 			return res;
 		}
 
+		
+		
 		UserDTO dto = baseService.findByLoginId(form.getLoginId(), userContext);
 
 		if (dto != null) {
