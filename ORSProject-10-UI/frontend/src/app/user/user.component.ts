@@ -14,8 +14,8 @@ export class UserComponent extends BaseCtl {
 
   fileToUpload: any = null;
 
-  constructor(public locator: ServiceLocatorService, route: ActivatedRoute, public httpClient: HttpClient) {
-    super(locator.endpoints.USER, locator, route);
+  constructor(public locator: ServiceLocatorService, route: ActivatedRoute,  httpClient: HttpClient) {
+    super(locator.endpoints.USER, locator, route,  httpClient);
   }
 
   onFileSelect(event: any) {

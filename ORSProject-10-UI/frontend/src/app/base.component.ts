@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { ServiceLocatorService } from "./service-locator.service";
 import { ActivatedRoute } from "@angular/router";
+import { HttpClient } from '@angular/common/http';
 
 
 @Component({
@@ -38,7 +39,7 @@ export class BaseCtl implements OnInit {
         this.api.preload = ep + "/preload";
     }
 
-    constructor(public endpoint: String, public serviceLocator: ServiceLocatorService, public route: ActivatedRoute) {
+    constructor(public endpoint: String, public serviceLocator: ServiceLocatorService, public route: ActivatedRoute, public httpClient: HttpClient) {
         var _self = this;
         _self.initApi(endpoint);
 
@@ -136,5 +137,47 @@ export class BaseCtl implements OnInit {
 
     reset() {
         location.reload();
+    }
+
+
+    generateReport(type: string) {
+
+        this.httpClient.post(
+            this.api.endpoint + '/report?type=' + type,
+            this.form,
+            {
+                responseType: 'blob',
+                withCredentials: true
+            }
+        ).subscribe(
+            (response: Blob) => {
+
+                const fileName = 'Report.' + type;
+
+                const blob = new Blob([response], {
+                    type: type === 'pdf'
+                        ? 'application/pdf'
+                        : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                });
+
+                const url = window.URL.createObjectURL(blob);
+
+                if (type === 'pdf') {
+                    window.open(url, '_blank');
+                } else {
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = fileName;
+                    link.click();
+                }
+
+                setTimeout(() => {
+                    window.URL.revokeObjectURL(url);
+                }, 10000);
+            },
+            (error) => {
+                console.log('Report generation failed', error);
+            }
+        );
     }
 }

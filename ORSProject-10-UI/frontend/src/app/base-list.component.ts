@@ -2,6 +2,7 @@ import { Component, ElementRef, QueryList, ViewChildren } from "@angular/core";
 import { BaseCtl } from "./base.component";
 import { ServiceLocatorService } from "./service-locator.service";
 import { ActivatedRoute } from "@angular/router";
+import { HttpClient } from '@angular/common/http';
 
 @Component({
     template: ''
@@ -14,8 +15,14 @@ export class BaseListCtl extends BaseCtl {
 
     isMasterSel: boolean = false;
 
-    constructor(endpoint: String, locator: ServiceLocatorService, route: ActivatedRoute) {
-        super(endpoint, locator, route);
+    constructor(endpoint: String, locator: ServiceLocatorService, route: ActivatedRoute, httpClient: HttpClient) {
+        super(endpoint, locator, route, httpClient);
+        this.route.queryParams.subscribe(params => {
+            this.form.message = params['message'] || '';
+            // this.form.error = !!this.form.message;
+
+        });
+
     }
 
     override ngOnInit() {

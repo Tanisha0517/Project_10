@@ -21,6 +21,7 @@ export class LoginComponent {
   constructor(private activatedRoute: ActivatedRoute, private httpService: HttpserviceService, private router: Router) {
     this.activatedRoute.queryParams.subscribe(params => {
       this.form.message = params['message'] || '';
+      // this.form.error = !!this.form.message;
 
     });
   }

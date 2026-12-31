@@ -46,7 +46,7 @@ export class HttpserviceService {
     }
 
     this.router.navigate([this.router.url], {
-      queryParams: { errorMessage: message }
+      queryParams: { message: message }
     });
 
     if (callback) {
