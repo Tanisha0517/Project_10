@@ -63,6 +63,18 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+
+			<!-- JavaDoc Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.11.2</version>
+				<configuration>
+					<outputDirectory>${project.build.directory}</outputDirectory>
+					<destDir>javadoc</destDir>
+				</configuration>
+			</plugin>
+
 		</plugins>
 	</build>
 
